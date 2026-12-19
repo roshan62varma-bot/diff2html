@@ -130,7 +130,7 @@ function unquoteFilename(filename: string): string {
     // Git quotes UTF-8 bytes as octal, so decode consecutive bytes together.
     const utf8 = escaped.replace(
       /\\([0-3][0-7]{2})/g,
-      (_, octal: string) => `%${parseInt(octal, 8).toString(16).padStart(2, '0')}`,
+      (_, octal: string) => `%${Number.parseInt(octal, 8).toString(16).padStart(2, '0')}`,
     );
     try {
       return decodeURIComponent(utf8);
