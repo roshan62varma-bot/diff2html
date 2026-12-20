@@ -297,7 +297,7 @@ export function parse(diffInput: string, config: DiffParserConfig = {}): DiffFil
         newLine = Number.parseInt(values[3], 10);
         if (isFormatPatch) {
           oldLinesLeft = values[2] === undefined ? 1 : parseInt(values[2], 10);
-          newLinesLeft = values[4] === undefined ? 1 : parseInt(values[4], 10);
+          newLinesLeft = values[4] === undefined ? 1 : Number.parseInt(values[4], 10);
         }
       } else if ((values = /^@@@ -(\d+)(?:,\d+)? -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@@.*/.exec(line))) {
         currentFile.isCombined = true;
