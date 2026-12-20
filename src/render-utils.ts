@@ -394,12 +394,16 @@ export function blockHeaderHtml(header: string, config: RenderConfig, file?: Dif
  * Lines longer than `maxLineLengthHighlight`, pairs that need more than `maxEditLengthHighlight` changed tokens, and
  * pairs after the budget runs out are shown without highlighting, so a crafted diff cannot keep this busy for long.
  */
+function defaultHighlightBudget(): HighlightBudget {
+  return { remaining: Infinity };
+}
+
 export function diffHighlight(
   diffLine1: string,
   diffLine2: string,
   isCombined: boolean,
   config: RenderConfig = {},
-  budget: HighlightBudget = { remaining: Infinity },
+  budget: HighlightBudget = defaultHighlightBudget(),
 ): HighlightedLines {
   const { matching, maxLineLengthHighlight, maxEditLengthHighlight, matchWordsThreshold, diffStyle } = {
     ...defaultRenderConfig,
