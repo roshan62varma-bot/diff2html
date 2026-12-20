@@ -293,7 +293,7 @@ export function parse(diffInput: string, config: DiffParserConfig = {}): DiffFil
       newLinesLeft = null;
       if ((values = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@.*/.exec(line))) {
         currentFile.isCombined = false;
-        oldLine = parseInt(values[1], 10);
+        oldLine = Number.parseInt(values[1], 10);
         newLine = parseInt(values[3], 10);
         if (isFormatPatch) {
           oldLinesLeft = values[2] === undefined ? 1 : parseInt(values[2], 10);
