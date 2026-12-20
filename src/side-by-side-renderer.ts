@@ -119,7 +119,7 @@ export default class SideBySideRenderer {
 
         this.applyLineGroupping(block).forEach(([contextLines, oldLines, newLines]) => {
           if (oldLines.length && newLines.length && !contextLines.length) {
-            this.applyRematchMatching(oldLines, newLines, matcher).map(([oldLines, newLines]) => {
+            this.applyRematchMatching(oldLines, newLines, matcher).forEach(([oldLines, newLines]) => {
               const { left, right } = this.processChangedLines(file.isCombined, oldLines, newLines);
               fileHtml.left += left;
               fileHtml.right += right;
