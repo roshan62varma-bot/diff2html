@@ -303,7 +303,7 @@ export function parse(diffInput: string, config: DiffParserConfig = {}): DiffFil
         currentFile.isCombined = true;
         oldLine = parseInt(values[1], 10);
         oldLine2 = parseInt(values[2], 10);
-        newLine = parseInt(values[3], 10);
+        newLine = Number.parseInt(values[3], 10);
       } else {
         if (line.startsWith(hunkHeaderPrefix)) {
           console.error('Failed to parse lines, starting in 0!');
