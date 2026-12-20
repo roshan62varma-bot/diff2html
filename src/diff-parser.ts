@@ -642,7 +642,7 @@ export function parse(diffInput: string, config: DiffParserConfig = {}): DiffFil
       currentFile.isBinary = true;
       startBlock(line);
     } else if ((values = similarityIndex.exec(line))) {
-      currentFile.unchangedPercentage = parseInt(values[1], 10);
+      currentFile.unchangedPercentage = Number.parseInt(values[1], 10);
     } else if ((values = dissimilarityIndex.exec(line))) {
       currentFile.changedPercentage = parseInt(values[1], 10);
     } else if ((values = index.exec(line))) {
